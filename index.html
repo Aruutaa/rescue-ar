@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Rescue Atlas · Simulasi evakuasi</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="viewer.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 36 36"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M18 2 34 11 18 20 2 11Z" fill="currentColor" />
+          <path d="m2 18 16 9 16-9M2 25l16 9 16-9" /></svg
+        >Rescue Atlas
+      </div>
+      <span class="sub">Fotogrametri non-topografi</span>
+      <nav>
+        <button data-act="info">Kasus</button
+        ><button data-act="recap">Rekap</button
+        ><button id="ar" data-act="ar">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M2 8V2h6m8 0h6v6m0 8v6h-6M8 22H2v-6M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8"
+            /></svg
+          >Buka AR
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="stage">
+        <div class="caption">
+          <small>WALTERBORO &nbsp; / &nbsp; 07 NOV 2015</small>
+          <h1>Simulasi evakuasi kendaraan</h1>
+          <span id="status">Memuat model…</span>
+        </div>
+        <model-viewer
+          id="scene"
+          src="assets/scene.glb"
+          camera-controls
+          disable-pan
+          disable-tap
+          interaction-prompt="none"
+          touch-action="none"
+          alt="Lima titik pada tiga kelompok kendaraan dalam latihan evakuasi"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          min-camera-orbit="auto 0deg 0.075m"
+          max-camera-orbit="auto 88deg 3m"
+          field-of-view="32deg"
+          interpolation-decay="125"
+          shadow-intensity=".45"
+        >
+          <button slot="ar-button" hidden>AR</button>
+          <div id="xr"></div>
+        </model-viewer>
+        <div id="tools">
+          <button data-cam="0">Perspektif</button
+          ><button data-cam="1">Samping</button
+          ><button data-cam="2">Atas</button
+          ><button
+            data-act="reset"
+            aria-label="Kembali ke tampilan awal"
+            title="Kembali ke tampilan awal"
+          >
+            ↺
+          </button>
+        </div>
+      </section>
+      <aside id="panel"></aside>
+    </main>
+    <dialog id="dialog">
+      <button class="close" data-act="dismiss" aria-label="Tutup">×</button>
+      <div id="inner"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
