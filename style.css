@@ -495,3 +495,28 @@ a {
 #panel .close {
   position: relative;
 }
+.angles,.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.angles button{font-size:13px;padding:7px;text-align:left;background:#eef3ef;border:1px solid #dee7e2}
+.angles strong{display:block;font-size:19px}
+.angles [aria-pressed=true]{background:#0e5046;color:white;border-color:#0e5046}
+figure{margin:9px 0 0}
+figure button{position:relative}
+figure button span{position:absolute;left:7px;bottom:6px;padding:3px 7px;border-radius:4px;background:#0c2629e8;color:white;font-size:12px}
+figure img{object-position:50% 0%;height:auto;aspect-ratio:1.85}
+h3{margin:13px 0 5px}
+.advice{margin:13px 0 12px;padding:12px 14px;background:#e9f5ef;border-left:3px solid var(--green);border-radius:0 8px 8px 0}
+.advice b{display:block;margin:4px 0}
+.advice p{margin:0;color:#254942}
+details{border-top:1px solid var(--line);font-size:14px}
+summary{padding:12px 0;cursor:pointer;font-weight:bold}
+table{margin:8px 0 13px}
+.jump{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;padding:6px 0}
+.jump span{background:var(--green);color:white;padding:4px 6px;font:13px monospace;border-radius:4px}
+.jump b{margin-left:auto;font-size:19px}
+.take{border-top:1px solid var(--line)}
+.take p{padding-left:37px}
+.limit{font-size:13px;color:#526063}
+.wide{width:100%}
+dialog h2{margin-right:32px}
+@media(max-width:430px){nav{gap:0}nav button,#ar{padding:8px 6px}.brand{font-size:15px}.brand svg{width:20px}#ar svg{width:14px}.duo figure button span{position:static;background:#10282b;display:block;font-size:11px}}
+@media(max-width:355px){.brand svg,#ar svg{display:none}.brand{font-size:14px}nav button{font-size:11px;padding:7px 4px}}
