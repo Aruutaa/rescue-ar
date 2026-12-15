@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rescue Atlas · Verifikasi lapangan</title>
+<style>
+*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:20px;color:#152f32;background:#f7faf8;font:15px/1.5 Arial,sans-serif}
+section{background:white;border:1px solid #d8e3dc;margin:20px 0;padding:18px;border-radius:12px;break-inside:avoid}
+label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0}
+select,input,button{padding:10px;border:1px solid #aec8c1;border-radius:6px;background:white;font:inherit;color:inherit}
+input{width:100%}button,output{background:#155448;color:white;display:block;padding:10px 14px;border-radius:8px;margin-top:10px}
+button{cursor:pointer}h2{margin:0 0 10px;font-size:19px}img{width:48%;max-width:210px;vertical-align:top;margin-right:4px}
+@media(max-width:520px){label{display:grid}select{width:100%}}
+@media print{button{display:none}output{color:black;background:white}}
+</style>
+<h1>Pencocokan foto dengan catatan lapangan</h1>
+<p>Gunakan catatan pemeriksaan independen yang dibuat sebelum susunan kendaraan berubah. Model 3D dan foto pembentuknya berasal dari sumber yang sama. Keduanya tidak dapat saling menggantikan sebagai bukti lapangan independen.</p>
+<p>Setiap ciri memiliki bobot sama. Persentase dihitung dari banyaknya ciri yang cocok dibagi tiga setelah seluruh ciri diperiksa dan sumber dicatat. Nilai ini hanya menyatakan kecocokan visual pada saat dokumentasi.</p>
+<main></main><button onclick="window.print()">Cetak atau simpan PDF</button>
+<p>Isian hanya berlaku selama halaman ini terbuka.</p>
+<script>
+const rows=[
+ ["Mobil terbalik",11,46,"Roda menghadap ke atas","Satu sisi berada di samping bak","Atap berada dekat tanah"],
+ ["Mobil biru",4,38,"Bagian depan berada di atas tepi bak","Dinding bak berada di sisi mobil","Pintu samping tampak terbuka"],
+ ["SUV putih",17,51,"Roda menghadap ke tanah","Sedan melintang di atas SUV","Kap depan berubah bentuk"],
+ ["Sedan miring",23,53,"Bagian depan lebih tinggi daripada belakang","Bodi melintang di atas SUV putih","Ujung belakang dekat permukaan tanah"],
+ ["Sedan di bawah SUV",30,58,"Roda menghadap ke tanah","SUV perak berada di atas kabin","Kap sedan menonjol keluar dari tumpukan"]
+];
+for(const [name,a,b,...items] of rows){
+ const el=document.createElement("section");
+ el.innerHTML='<h2>'+name+'</h2>'+[a,b].map(n=>'<a href="assets/'+n+'.jpg" target="_blank"><img alt="Foto DJI '+n+'" src="assets/'+n+'.jpg"></a>').join('')+
+ '<p>Foto '+[a,b].map(n=>'DJI_'+String(n).padStart(4,'0')+'.JPG').join(' dan ')+'</p>'+
+ '<label>Sumber catatan dan waktu pemeriksaan<input placeholder="Nomor dokumen dan tanggal"></label>'+
+ items.map(v=>'<label>'+v+'<select><option value="">Belum terverifikasi</option><option value="1">Cocok</option><option value="0">Tidak cocok</option></select></label>').join('')+
+ '<output>Belum terverifikasi</output>';
+ document.querySelector('main').append(el);
+ el.oninput=()=>{
+   const vals=[...el.querySelectorAll('select')].map(s=>s.value);
+   el.querySelector('output').textContent=vals.includes('')||!el.querySelector('input').value.trim()?'Belum terverifikasi':
+   'Kesesuaian foto dengan catatan lapangan '+(vals.filter(x=>x==='1').length/3).toLocaleString('id-ID',{style:'percent',maximumFractionDigits:1});
+ }
+}
+</script></html>
